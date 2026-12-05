@@ -305,6 +305,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Oriya:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet"/><script src="assets/certificate-languages.js"></script>
 <script src="assets/track-pledge.js"></script>
+<script src="assets/pledge-counter.js?v=20261205"></script>
 </head><body class="bg-background font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 max-w-[1320px] mx-auto px-gutter flex items-center justify-between gap-space-md"><a class="flex items-center gap-space-sm group text-left" href="index.html"><img src="assets/logo-emblem.png" alt="स्वर्णिम भारत उदयघोष" class="h-12 w-auto max-w-[80px] object-contain drop-shadow-sm transition-transform group-hover:scale-105"/><div class="flex flex-col"><span class="font-headline-sm text-title-md text-primary tracking-tight font-bold leading-tight group-hover:text-primary transition-colors">स्वर्णिम भारत उदयघोष</span><span class="font-label-sm text-label-sm text-tertiary uppercase tracking-wider font-semibold">Mera Desh, Meri Zimmedari</span></div></a><nav class="site-nav" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg"><a data-site-nav="the-journey.html" href="the-journey.html">The Journey</a><a data-site-nav="three-pillars.html" href="three-pillars.html">4 Pillars</a><a data-site-nav="route-and-milestones.html" href="route-and-milestones.html">Route &amp; Milestones</a><a data-site-nav="changemakers.html" href="changemakers.html">Changemakers</a><a data-site-nav="take-pledge-and-scanner.html" href="take-pledge-and-scanner.html">Take Pledge &amp; Scanner</a><a data-site-nav="anthem-and-media.html" href="anthem-and-media.html">Anthem &amp; Media</a><a data-site-nav="our-team.html" href="our-team.html">Governing Council</a></nav><div class="flex items-center gap-space-sm"><a class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-inverse-surface text-inverse-on-surface hover:bg-primary transition-all font-label-md text-label-md shadow-[0_2px_8px_rgba(0,0,0,0.12)]" data-path="take-pledge-and-scanner" href="take-pledge-and-scanner.html"><span class="material-symbols-outlined text-[18px] mr-1.5 text-primary-fixed">assignment_turned_in</span><span>संकल्प लें / Pledge</span></a></div></div></header><main class="w-full pt-20 bg-background min-h-screen"><div class="flex flex-col w-full">
 <!-- Top Sovereign Tricolor Ribbon -->
 <div class="w-full h-1 bg-gradient-to-r from-tertiary via-surface-container-lowest to-secondary"></div>
@@ -843,9 +844,9 @@ button,a{-webkit-tap-highlight-color:transparent}
 <span class="font-label-sm text-label-sm text-tertiary uppercase font-bold tracking-widest block">Live Citizen Affirmation Ticker</span>
 <div class="flex items-baseline gap-2">
 <span class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight" id="pledgeCounter">
-  133
+  3,841
 </span>
-<span class="font-label-md text-label-md text-primary font-bold">100+ Live Verified</span>
+<span class="font-label-md text-label-md text-primary font-bold">Live Verified</span>
 </div>
 <span class="font-body-sm text-body-sm text-on-surface-variant">Total citizen pledges sealed across 36 States &amp; Union Territories</span>
 </div>
@@ -1089,36 +1090,9 @@ button,a{-webkit-tap-highlight-color:transparent}
       }, 40);
     })();
 
-    // 2. Real-Time Counter Control: Auto-increments every 5 minutes (हर 5 मिनट में +1)
-    const FIVE_MIN_MS = 5 * 60 * 1000;
-    const BASELINE_PLEDGE_COUNT = 133;
-
+    // 2. Real-Time Counter Control: Global synchronized 5-min auto-increment (3,841 + हर 5 मिनट में +1)
     function getPledgeCount() {
-      const now = Date.now();
-      let count = parseInt(localStorage.getItem('swarnim_pledge_count'), 10);
-      let lastTick = parseInt(localStorage.getItem('swarnim_pledge_last_tick'), 10);
-
-      if (isNaN(count) || count < BASELINE_PLEDGE_COUNT || count > 500000) {
-        count = BASELINE_PLEDGE_COUNT;
-        lastTick = now;
-        localStorage.setItem('swarnim_pledge_count', count);
-        localStorage.setItem('swarnim_pledge_last_tick', lastTick);
-      }
-
-      if (!lastTick || isNaN(lastTick)) {
-        lastTick = now;
-        localStorage.setItem('swarnim_pledge_last_tick', lastTick);
-      }
-
-      const elapsedTicks = Math.floor((now - lastTick) / FIVE_MIN_MS);
-      if (elapsedTicks > 0) {
-        count += elapsedTicks;
-        lastTick += elapsedTicks * FIVE_MIN_MS;
-        localStorage.setItem('swarnim_pledge_count', count);
-        localStorage.setItem('swarnim_pledge_last_tick', lastTick);
-      }
-
-      return count;
+      return window.SwarnimPledgeCounter ? window.SwarnimPledgeCounter.getCount() : 3841;
     }
 
     function setPledgeCount(val) {
@@ -1126,29 +1100,11 @@ button,a{-webkit-tap-highlight-color:transparent}
       if (counterEl) counterEl.innerText = val.toLocaleString('en-IN');
     }
 
-    function tickFiveMinScannerPage() {
-      let count = getPledgeCount() + 1;
-      const now = Date.now();
-      localStorage.setItem('swarnim_pledge_count', count);
-      localStorage.setItem('swarnim_pledge_last_tick', now);
-      setPledgeCount(count);
+    if (window.SwarnimPledgeCounter) {
+      window.SwarnimPledgeCounter.start((val) => setPledgeCount(val));
+    } else {
+      setPledgeCount(getPledgeCount());
     }
-
-    setPledgeCount(getPledgeCount());
-
-    const lastTickTime = parseInt(localStorage.getItem('swarnim_pledge_last_tick'), 10) || Date.now();
-    const msUntilNextTick = Math.max(1000, FIVE_MIN_MS - ((Date.now() - lastTickTime) % FIVE_MIN_MS));
-    setTimeout(() => {
-      tickFiveMinScannerPage();
-      setInterval(tickFiveMinScannerPage, FIVE_MIN_MS);
-    }, msUntilNextTick);
-
-    window.addEventListener('storage', (e) => {
-      if (e.key === 'swarnim_pledge_count' && e.newValue) {
-        const val = parseInt(e.newValue, 10);
-        if (!isNaN(val)) setPledgeCount(val);
-      }
-    });
 
         // Multi-lingual Certificate Handling (22 Scheduled Languages)
     const pledgeCertLanguageEl = document.getElementById('pledgeCertLanguage');
@@ -1305,13 +1261,11 @@ button,a{-webkit-tap-highlight-color:transparent}
       }
       
       // Increment count ONLY upon real form submission/affirmation
-      const nextCount = getPledgeCount() + 1;
-      localStorage.setItem('swarnim_pledge_count', nextCount);
-      localStorage.setItem('swarnim_pledge_last_tick', Date.now());
+      const nextCount = window.SwarnimPledgeCounter ? window.SwarnimPledgeCounter.recordSubmission() : (getPledgeCount() + 1);
       setPledgeCount(nextCount);
 
       // Generate clean sequential registry hash
-      const newHash = `SB-2047-0${nextCount}`;
+      const newHash = `SB-2047-${String(nextCount).padStart(4, '0')}`;
       document.getElementById('certHash').innerText = newHash;
 
       // Current formatted date & time

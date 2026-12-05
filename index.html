@@ -31,6 +31,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Oriya:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet"/><script src="assets/certificate-languages.js"></script>
 <script src="assets/track-pledge.js"></script>
+<script src="assets/pledge-counter.js?v=20261205"></script>
 </head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 max-w-[1320px] mx-auto px-margin-mobile md:px-space-lg lg:px-margin flex items-center justify-between"><a class="flex items-center gap-space-sm group text-left" href="index.html"><img src="assets/logo-emblem.png" alt="स्वर्णिम भारत उदयघोष" class="h-12 w-auto max-w-[80px] object-contain drop-shadow-sm transition-transform group-hover:scale-105"/><div class="flex flex-col"><span class="font-title-md text-title-md text-on-surface leading-none tracking-tight group-hover:text-primary transition-colors">स्वर्णिम भारत उदयघोष</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mt-0.5">Mera Desh, Meri Zimmedari</span></div></a><nav class="site-nav" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg"><a data-site-nav="the-journey.html" href="the-journey.html">The Journey</a><a data-site-nav="three-pillars.html" href="three-pillars.html">4 Pillars</a><a data-site-nav="route-and-milestones.html" href="route-and-milestones.html">Route &amp; Milestones</a><a data-site-nav="changemakers.html" href="changemakers.html">Changemakers</a><a data-site-nav="take-pledge-and-scanner.html" href="take-pledge-and-scanner.html">Take Pledge &amp; Scanner</a><a data-site-nav="anthem-and-media.html" href="anthem-and-media.html">Anthem &amp; Media</a><a data-site-nav="our-team.html" href="our-team.html">Governing Council</a></nav><div class="flex items-center gap-space-sm"><a class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-inverse-surface text-inverse-on-surface hover:bg-primary transition-all font-label-md text-label-md shadow-[0_2px_8px_rgba(0,0,0,0.12)]" data-path="take-pledge-and-scanner" href="take-pledge-and-scanner.html"><span class="material-symbols-outlined text-[18px] mr-1.5 text-primary-fixed">assignment_turned_in</span><span>संकल्प लें / Pledge</span></a></div></div></header><main class="w-full pt-20 bg-surface"><div class="flex flex-col w-full">
 <!-- Top Sovereign Tricolor Micro-Ribbon -->
 <div class="w-full h-1.5 bg-gradient-to-r from-tertiary via-surface-container-lowest to-secondary"></div>
@@ -103,7 +104,7 @@ button,a{-webkit-tap-highlight-color:transparent}
   <!-- Live National Stats Counter Bar -->
   <div class="w-full max-w-3xl mt-6 pt-3 grid grid-cols-3 gap-3 sm:gap-6 border-t border-outline-variant/30 text-center">
     <div class="px-2">
-      <div class="font-headline-sm text-base sm:text-xl font-bold text-on-surface" id="hero-pledge-stat">133+</div>
+      <div class="font-headline-sm text-base sm:text-xl font-bold text-on-surface" id="hero-pledge-stat">3,841+</div>
       <div class="font-label-sm text-[10px] sm:text-xs text-on-surface-variant uppercase tracking-wider">Pledges Confirmed</div>
     </div>
     <div class="border-x border-outline-variant/30 px-2">
@@ -318,16 +319,16 @@ button,a{-webkit-tap-highlight-color:transparent}
 <span class="font-label-sm text-label-sm text-surface-variant">Real-Time Sync</span>
 </div>
 <div class="flex items-baseline gap-space-sm">
-<span class="font-headline-lg text-headline-lg font-bold text-primary-fixed" id="live-pledge-counter">133</span>
+<span class="font-headline-lg text-headline-lg font-bold text-primary-fixed" id="live-pledge-counter">3,841</span>
 <span class="font-body-md text-body-md text-surface-variant">Pledges Confirmed</span>
 </div>
-<!-- Progress Bar to Phase 1 Milestone (500 Pledges) -->
+<!-- Progress Bar to Phase 3 Milestone (5,000 Pledges) -->
 <div class="w-full bg-surface-container-high/20 h-2 rounded-full mt-space-sm overflow-hidden">
-<div class="bg-gradient-to-r from-tertiary via-primary-fixed to-secondary-fixed h-full rounded-full transition-all duration-500" id="pledge-progress-bar" style="width: 27%;"></div>
+<div class="bg-gradient-to-r from-tertiary via-primary-fixed to-secondary-fixed h-full rounded-full transition-all duration-500" id="pledge-progress-bar" style="width: 77%;"></div>
 </div>
 <div class="flex justify-between items-center mt-1.5 font-label-sm text-label-sm text-surface-dim">
-<span id="pledge-goal-label">Goal: 500 Pledges (Phase 1)</span>
-<span id="pledge-percent-label">27% Completed</span>
+<span id="pledge-goal-label">Goal: 5,000 Pledges (Phase 3)</span>
+<span id="pledge-percent-label">77% Completed</span>
 </div>
 </div>
 
@@ -1235,7 +1236,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 
       // Increment count ONLY upon real form submission/confirmation
       const nextCount = incrementLocalCount();
-      const pledgeId = 'SB-2047-0' + nextCount;
+      const pledgeId = 'SB-2047-' + String(nextCount).padStart(4, '0');
 
       // Construct Certificate Data and store in sessionStorage for the new tab
       const certLanguage = document.getElementById('cert_language') ? document.getElementById('cert_language').value : 'hi';
@@ -1369,45 +1370,11 @@ button,a{-webkit-tap-highlight-color:transparent}
     }
   }
 
-    // =========================================================================
-  // LIVE CITIZEN PLEDGES: REAL-TIME 5-MINUTE AUTO-INCREMENT (हर 5 मिनट में +1)
   // =========================================================================
-  const FIVE_MIN_MS = 5 * 60 * 1000; // 300,000 ms (5 minutes)
-  const BASELINE_PLEDGE_COUNT = 133;  // Matches reference screenshot (133 confirmed)
-  let fiveMinTimerId = null;
-
-  function getStoredCountData() {
-    const now = Date.now();
-    let count = parseInt(localStorage.getItem('swarnim_pledge_count'), 10);
-    let lastTick = parseInt(localStorage.getItem('swarnim_pledge_last_tick'), 10);
-
-    // Initial setup or migration from old baseline
-    if (isNaN(count) || count < BASELINE_PLEDGE_COUNT || count > 500000) {
-      count = BASELINE_PLEDGE_COUNT;
-      lastTick = now;
-      localStorage.setItem('swarnim_pledge_count', count);
-      localStorage.setItem('swarnim_pledge_last_tick', lastTick);
-    }
-
-    if (!lastTick || isNaN(lastTick)) {
-      lastTick = now;
-      localStorage.setItem('swarnim_pledge_last_tick', lastTick);
-    }
-
-    // Har 5 min me ek number badhe (catch up if page reloaded or user returned)
-    const elapsedTicks = Math.floor((now - lastTick) / FIVE_MIN_MS);
-    if (elapsedTicks > 0) {
-      count += elapsedTicks;
-      lastTick += elapsedTicks * FIVE_MIN_MS;
-      localStorage.setItem('swarnim_pledge_count', count);
-      localStorage.setItem('swarnim_pledge_last_tick', lastTick);
-    }
-
-    return { count, lastTick };
-  }
-
+  // LIVE CITIZEN PLEDGES: GLOBAL SYNCHRONIZED COUNTER (3,841 + हर 5 मिनट में +1)
+  // =========================================================================
   function getCurrentCount() {
-    return getStoredCountData().count;
+    return window.SwarnimPledgeCounter ? window.SwarnimPledgeCounter.getCount() : 3841;
   }
 
   // Multi-tier Dynamic Milestones
@@ -1452,89 +1419,37 @@ button,a{-webkit-tap-highlight-color:transparent}
     }
   }
 
-  // Increment counter by 1 every 5 minutes with smooth visual highlight
-  function tickFiveMinutePledge() {
-    const data = getStoredCountData();
-    const next = data.count + 1;
-    const now = Date.now();
-    localStorage.setItem('swarnim_pledge_count', next);
-    localStorage.setItem('swarnim_pledge_last_tick', now);
-    setCounterText(next);
-
-    // Pulse animation on the live counter element
-    const counterEl = document.getElementById('live-pledge-counter');
-    if (counterEl) {
-      counterEl.classList.add('scale-110', 'text-white', 'transition-transform');
-      setTimeout(() => {
-        counterEl.classList.remove('scale-110', 'text-white');
-      }, 700);
-    }
-
-    if (typeof window.refreshCitizenStreams === 'function') {
-      window.refreshCitizenStreams();
-    }
-  }
-
   function incrementLocalCount() {
+    if (window.SwarnimPledgeCounter) {
+      return window.SwarnimPledgeCounter.recordSubmission();
+    }
     const next = getCurrentCount() + 1;
-    const now = Date.now();
-    localStorage.setItem('swarnim_pledge_count', next);
-    localStorage.setItem('swarnim_pledge_last_tick', now);
     setCounterText(next);
     return next;
   }
 
-  // Live timer scheduler: ticks exactly every 5 minutes
-  function startFiveMinuteScheduler() {
-    if (fiveMinTimerId) clearTimeout(fiveMinTimerId);
-    const data = getStoredCountData();
-    setCounterText(data.count);
-
-    const now = Date.now();
-    const msUntilNext = Math.max(1000, FIVE_MIN_MS - ((now - data.lastTick) % FIVE_MIN_MS));
-
-    fiveMinTimerId = setTimeout(() => {
-      tickFiveMinutePledge();
-      // Repeat continuously every 5 minutes
-      setInterval(tickFiveMinutePledge, FIVE_MIN_MS);
-    }, msUntilNext);
-  }
-
-  // 3. लाइव नंबर अपडेट करने का कोड (Sync with Google Sheets if real submission is higher)
+  // 3. लाइव नंबर अपडेट करने का कोड (Global synchronized 5-min counter + Google Sheets)
   function updateCounter() {
-    startFiveMinuteScheduler();
-
-    const isConfigured = GOOGLE_SCRIPT_URL && 
-                         GOOGLE_SCRIPT_URL !== "यहाँ_अपना_WEB_APP_URL_पेस्ट_करें" && 
-                         GOOGLE_SCRIPT_URL.trim() !== "";
-
-    if (isConfigured) {
-      fetch(GOOGLE_SCRIPT_URL)
-      .then(res => res.json())
-      .then(data => {
-        if (data && data.count) {
-          const current = getCurrentCount();
-          // Never regress: only update if Google Sheet has higher real submission count
-          if (data.count > current) {
-            localStorage.setItem('swarnim_pledge_count', data.count);
-            localStorage.setItem('swarnim_pledge_last_tick', Date.now());
-            setCounterText(data.count);
+    if (window.SwarnimPledgeCounter) {
+      window.SwarnimPledgeCounter.start((val, isTick) => {
+        setCounterText(val);
+        if (isTick) {
+          const counterEl = document.getElementById('live-pledge-counter');
+          if (counterEl) {
+            counterEl.classList.add('scale-110', 'text-white', 'transition-transform');
+            setTimeout(() => {
+              counterEl.classList.remove('scale-110', 'text-white');
+            }, 700);
+          }
+          if (typeof window.refreshCitizenStreams === 'function') {
+            window.refreshCitizenStreams();
           }
         }
-      })
-      .catch(err => {
-        setCounterText(getCurrentCount());
       });
+    } else {
+      setCounterText(getCurrentCount());
     }
   }
-
-  // Multi-tab sync via storage events
-  window.addEventListener('storage', (e) => {
-    if (e.key === 'swarnim_pledge_count' && e.newValue) {
-      const val = parseInt(e.newValue, 10);
-      if (!isNaN(val)) setCounterText(val);
-    }
-  });
 
     // Real-time language listener for on-page preview card
   const certLangSelect = document.getElementById('cert_language');
