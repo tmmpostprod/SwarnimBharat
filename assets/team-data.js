@@ -8,7 +8,7 @@ window.SWBU_TEAM = [
     "r_hi": "संस्थापक एवं मुख्य सूत्रधार",
     "cat": "leadership",
     "e": "mj@swbu.in",
-    "i": "assets/team/mahavir-radha-jangra.jpg",
+    "i": "assets/team/mahavir-radha-jangra.jpg?v=20261205",
     "bio": "स्वर्णिम भारत उदयघोष के मुख्य सूत्रधार। 140 करोड़ नागरिकों को 2047 के संकल्प से जोड़ने हेतु 28 राज्यों व 3 केंद्र शासित प्रदेशों में 60 दिवसीय पहल के मुख्य संयोजक।",
     "overview": "MAHAVIR RADHA JANGRA is the Founder and Convenor of Swarnim Bharat Udayghosh Initiative, New Delhi. A visionary leader dedicated to uniting 140 crore citizens across 28 states and 3 Union Territories towards a self-reliant and developed nation by 2047.",
     "role_title": "ROLE IN SWARNIM BHARAT",
